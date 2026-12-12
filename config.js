@@ -8,8 +8,8 @@
 */
 window.INVITE_CONFIG = {
   contacts: [
-    { name: "Mr Abhilash Jain",    phone: "" },
-    { name: "Mr Himanshu Singhai", phone: "" },
-    { name: "Options Lawns Desk",  phone: "" }
+    { name: "Mr Abhilash Jain",    phone: "+918982311404" },
+    { name: "Mr Himanshu Singhai", phone: "+918770064047" },
+    { name: "Options Lawns Desk",  phone: "+919770501900" }
   ]
 };

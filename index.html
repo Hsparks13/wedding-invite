@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500;1,600&display=block">
-<meta name="claude:search" content="A phone-first wedding invitation that opens as a closed ivory card embossed with white scrolls and raised flowers with gold centres around a gold-rimmed oval, split down the middle and held shut by a round golden-beige wax seal embossed with a script hashtag. The seal glows with a heartbeat pulse; tapping it breaks the seal and swings the two halves open toward the viewer like a gate-fold card, revealing floral arches of roses and jasmine strings that drop in from the top, the line We're getting Married, a small heart divider and the couple's names in script, and a picture of a brass havan kund with fire, a kalash, varmalas and red silk along the bottom. Scrolling down leads to a greeting page inviting guests to the wedding, with a countdown in days, hours, minutes and seconds, then an events page laying out the two days of ceremonies as a gold timeline with small icons; every event icon plays its own effect when tapped: diyas lighting up, marigolds showering, glittering disco balls, a dhol-beat bounce with confetti, falling rice and rose petals, and the bride's red dupatta and the groom's gold one tied in a gathbandhan knot for the Phere. A Tap chip on each event points guests to the surprises. The Haldi card shows its sky blue dress code with a colour swatch. A venue page gives the address with a live Google map (a map picture where embeds are blocked) and a button to open it in Google Maps. The last page lists people to contact for help, each with call and WhatsApp buttons. Similar to digital e-invites and envelope-opening animations.">
+<meta name="claude:search" content="A phone-first wedding invitation that opens as a closed ivory card embossed with white scrolls and raised flowers with gold centres around a gold-rimmed oval, split down the middle and held shut by a round golden-beige wax seal embossed with a script hashtag. The seal glows with a heartbeat pulse; tapping it breaks the seal and swings the two halves open toward the viewer like a gate-fold card, revealing floral arches of roses and jasmine strings that drop in from the top, the line We're getting Married, a small heart divider and the couple's names in script, and a picture of a brass havan kund with fire, a kalash, varmalas and red silk along the bottom. Scrolling down leads to a greeting page inviting guests to the wedding, with an illustrated portrait of the couple in a gold arch, with a countdown in days, hours, minutes and seconds, then an events page laying out the two days of ceremonies as a gold timeline with small icons; every event icon plays its own effect when tapped: diyas lighting up, marigolds showering, glittering disco balls, a dhol-beat bounce with confetti, falling rice and rose petals, and the bride's red dupatta and the groom's gold one tied in a gathbandhan knot for the Phere. A Tap chip on each event points guests to the surprises. The Haldi card shows its sky blue dress code with a colour swatch. A venue page gives the address with a map picture and a button to open it in Google Maps. The last page lists people to contact for help, each with call and WhatsApp buttons, and closes with the couple's wedding hashtag and a button to copy it. Similar to digital e-invites and envelope-opening animations.">
 <style>
   :root {
     --seal: #c9a467;
@@ -544,6 +544,33 @@
   .greeting .names__divider { margin: 10px 0 24px; }
   .greeting .greet__text + .greet__text { margin-top: 18px; }
 
+  /* ---------- Portrait of the couple ---------- */
+  .couple {
+    position: relative;
+    width: min(76vw, 300px);
+    margin: 14px auto 4px;
+    padding-top: 22px;
+  }
+  /* a soft arched window behind them, like a jharokha */
+  .couple__arch {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 14%;
+    border-radius: 999px 999px 0 0;
+    background: radial-gradient(70% 60% at 50% 40%, #fffaf1 0%, #f7ead6 100%);
+    box-shadow: inset 0 0 0 1.5px #c49a4c, inset 0 0 0 6px #fffaf1, inset 0 0 0 7px rgba(196, 154, 76, .5);
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  .couple img {
+    position: relative;
+    display: block;
+    width: 88%;
+    height: auto;
+    margin: 0 auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+
   /* ---------- Countdown ---------- */
   .countdown { margin-top: 34px; display: flex; flex-direction: column; align-items: center; }
   .countdown__title {
@@ -932,20 +959,10 @@
   }
   .venue__static { position: absolute; inset: 0; display: block; -webkit-tap-highlight-color: transparent; }
   .venue__static:focus-visible { outline: 2px solid #8d1b2f; outline-offset: -4px; }
-  /* the live Google map sits over the picture and only shows once it has loaded */
-  .venue__live {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    border: 0;
-    opacity: 0;
-    transition: opacity .5s ease;
-  }
-  .venue__map.is-live .venue__live { opacity: 1; }
-  .venue__map.is-live .venue__static { visibility: hidden; }
   .venue__map img {
     position: absolute;
     left: 50%; top: 50%;
-    width: 840px; height: 600px;
+    width: 630px; height: 450px;
     max-width: none;
     transform: translate(-50%, -50%);
     filter: sepia(.18) saturate(1.05);
@@ -1058,6 +1075,37 @@
   .help .events__head { width: 100%; margin-bottom: 28px; }
   .help .names__divider { justify-content: center; margin: 16px 0 0; }
   .help .contacts__list { width: min(100%, 400px); }
+
+  /* closing sign-off with the wedding hashtag */
+  .signoff {
+    width: min(100%, 400px);
+    margin-top: 44px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(196, 154, 76, .45);
+    text-align: center;
+  }
+  .signoff__lead { font: italic 500 clamp(16px, 4.4vw, 19px)/1.3 "Cormorant Garamond", Georgia, serif; color: #8a6424; }
+  .signoff__tag { display: block; width: 100%; height: auto; margin: 16px auto 18px; }
+  .signoff__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 18px 10px 14px;
+    border: 1px solid rgba(196, 154, 76, .75);
+    border-radius: 999px;
+    background: #fffaf1;
+    font: 600 16px/1 "Cormorant Garamond", Georgia, serif;
+    letter-spacing: .02em;
+    color: #8d1b2f;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .signoff__copy:active { transform: scale(.97); }
+  .signoff__copy:focus-visible { outline: 2px solid #8d1b2f; outline-offset: 3px; }
+  .signoff__copy svg { width: 17px; height: 17px; color: #b08438; }
+  .signoff__copy.is-done { background: #8d1b2f; color: #fff7e6; border-color: #8d1b2f; }
+  .signoff__copy.is-done svg { color: #f2d27e; }
   .contacts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .contact {
     display: flex;
@@ -1305,6 +1353,10 @@
         </div>
         <p class="greet__text greet__lead reveal">With the blessings of our elders<br>and the love of our families,<br>we warmly invite you to the wedding of</p>
         <h2 class="greet__names reveal"><span class="names__cap">A</span>kanksha <span class="amp">&amp;</span> Harshit</h2>
+        <figure class="couple reveal">
+          <span class="couple__arch" aria-hidden="true"></span>
+          <img src="assets/couple.webp" alt="Illustrated portrait of Akanksha in a red and gold saree and Harshit in an ivory sherwani" width="613" height="932" loading="lazy" decoding="async">
+        </figure>
         <div class="names__divider reveal" aria-hidden="true"><i></i><svg viewBox="0 0 26 24"><path d="M13 23C5 17 0 12.5 0 7 0 3 3 0 7 0c2.6 0 4.8 1.4 6 3.6C14.2 1.4 16.4 0 19 0c4 0 7 3 7 7 0 5.5-5 10-13 16Z" fill="#b3142f"/></svg><i></i></div>
         <p class="greet__text reveal">As we take our wedding vows and begin our life together, it would mean so much to have you by our side.</p>
         <p class="greet__text reveal">Join us in celebrating with music, laughter, and the traditions we hold dear.</p>
@@ -1402,7 +1454,6 @@
           </span>
           <span class="venue__credit">© OpenStreetMap contributors</span>
           </a>
-          <iframe class="venue__live" id="venue-live" title="Google Map of Options Lawns, Jabalpur" src="https://maps.google.com/maps?q=Options%20Lawns%2C%20Jabalpur&amp;ll=23.1556718%2C79.7864934&amp;z=14&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <a class="venue__btn reveal" href="https://maps.app.goo.gl/GcA3Q4L2ZNRCgGhh7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#fff7e6"/></svg>Open in Google Maps</a>
       </section>
@@ -1413,6 +1464,15 @@
           <div class="names__divider reveal" aria-hidden="true"><i></i><svg viewBox="0 0 26 24"><path d="M13 23C5 17 0 12.5 0 7 0 3 3 0 7 0c2.6 0 4.8 1.4 6 3.6C14.2 1.4 16.4 0 19 0c4 0 7 3 7 7 0 5.5-5 10-13 16Z" fill="#b3142f"/></svg><i></i></div>
         </header>
         <ul class="contacts__list reveal" id="contacts"></ul>
+
+        <div class="signoff reveal">
+          <p class="signoff__lead">Share your moments with us using</p>
+          <img class="signoff__tag" src="assets/hashtag-logo.webp" alt="#ढाईAkHarप्रेम, Akanksha &amp; Harshit" width="1400" height="359" loading="lazy" decoding="async">
+          <button class="signoff__copy" type="button" id="copy-tag" data-tag="#ढाईAkHarप्रेम">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Copy hashtag</span>
+          </button>
+        </div>
       </section>
     </main>
   </div>
@@ -2122,18 +2182,28 @@
   })();
 </script>
 <script>
-  /* ---------- Venue: show the live Google map where the host allows it ---------- */
+  /* ---------- Copy the wedding hashtag ---------- */
   (function () {
-    var box = document.getElementById('venue-map'), frame = document.getElementById('venue-live');
-    if (!box || !frame) return;
-    var blocked = false;
-    function fallBack() { blocked = true; box.classList.remove('is-live'); if (frame.parentNode) frame.remove(); }
-    // hosts that forbid embedded sites (such as the claude.ai preview) report it here; keep the picture there
-    document.addEventListener('securitypolicyviolation', function (e) {
-      if (/google/.test(e.blockedURI || '') || e.violatedDirective.indexOf('frame') === 0) fallBack();
-    });
-    frame.addEventListener('load', function () {
-      setTimeout(function () { if (!blocked) box.classList.add('is-live'); }, 250);
+    var btn = document.getElementById('copy-tag');
+    if (!btn) return;
+    var label = btn.querySelector('span'), tag = btn.dataset.tag, timer;
+    function done(text) {
+      label.textContent = text; btn.classList.add('is-done');
+      clearTimeout(timer);
+      timer = setTimeout(function () { label.textContent = 'Copy hashtag'; btn.classList.remove('is-done'); }, 2200);
+    }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = tag; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      done(ok ? 'Copied!' : tag);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tag).then(function () { done('Copied!'); }, fallback);
+      } else fallback();
     });
   })();
 </script>
