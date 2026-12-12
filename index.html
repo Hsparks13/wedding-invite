@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500;1,600&display=block">
-<meta name="claude:search" content="A phone-first wedding invitation that opens as a closed ivory card embossed with white scrolls and raised flowers with gold centres around a gold-rimmed oval, split down the middle and held shut by a round golden-beige wax seal embossed with a script hashtag. The seal glows with a heartbeat pulse; tapping it breaks the seal and swings the two halves open toward the viewer like a gate-fold card, revealing floral arches of roses and jasmine strings that drop in from the top, the line We're getting Married, a small heart divider and the couple's names in script, and a picture of a brass havan kund with fire, a kalash, varmalas and red silk along the bottom. Scrolling down leads to a greeting page inviting guests to the wedding, with an illustrated portrait of the couple in a gold arch, with a countdown in days, hours, minutes and seconds, then an events page laying out the two days of ceremonies as a gold timeline with small icons; every event icon plays its own effect when tapped: diyas lighting up, marigolds showering, glittering disco balls, a dhol-beat bounce with confetti, falling rice and rose petals, and the bride's red dupatta and the groom's gold one tied in a gathbandhan knot for the Phere. A Tap chip on each event points guests to the surprises. The Haldi card shows its sky blue dress code with a colour swatch. A venue page gives the address with a map picture and a button to open it in Google Maps. The last page lists people to contact for help, each with call and WhatsApp buttons, and closes with the couple's wedding hashtag and a button to copy it. Similar to digital e-invites and envelope-opening animations.">
+<meta name="claude:search" content="A phone-first wedding invitation that opens as a closed ivory card embossed with white scrolls and raised flowers with gold centres around a gold-rimmed oval, split down the middle and held shut by a round golden-beige wax seal embossed with a script hashtag. The seal glows with a heartbeat pulse; tapping it breaks the seal and swings the two halves open toward the viewer like a gate-fold card, revealing floral arches of roses and jasmine strings that drop in from the top, the line We're getting Married, a small heart divider and the couple's names in script, and a picture of a brass havan kund with fire, a kalash, varmalas and red silk along the bottom. Scrolling down leads to a greeting page inviting guests to the wedding, with an illustrated portrait of the couple in a gold arch, with a countdown in days, hours, minutes and seconds, then an events page laying out the two days of ceremonies as a gold timeline with small icons; every event icon plays its own effect when tapped: diyas lighting up, marigolds showering, glittering disco balls, a dhol-beat bounce with confetti, falling rice and rose petals, and the bride's red dupatta and the groom's gold one tied in a gathbandhan knot for the Phere. A Tap chip on each event points guests to the surprises. The Haldi card shows its sky blue dress code with a colour swatch. A venue page gives the address with a map picture and a button to open it in Google Maps. The last page lists people to contact for help, each with call and WhatsApp buttons, and closes with the couple's wedding hashtag and a button to copy it. A song starts when the seal is tapped and plays throughout, with a small button to turn it off. Similar to digital e-invites and envelope-opening animations.">
 <style>
   :root {
     --seal: #c9a467;
@@ -1135,6 +1135,41 @@
   .contact__btn svg { width: 20px; height: 20px; }
   .contact__btn:focus-visible { outline: 2px solid #8d1b2f; outline-offset: 3px; }
 
+  /* ---------- Background music button ---------- */
+  .music {
+    position: fixed;
+    right: max(14px, calc(50vw - 240px + 14px));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 45;
+    display: grid;
+    place-items: center;
+    width: 46px; height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #f2d27e;
+    background: rgba(110, 18, 36, .88);
+    box-shadow: inset 0 0 0 1px rgba(242, 210, 126, .6), 0 6px 16px rgba(80, 10, 22, .3);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: fade-in .6s ease 1.6s both;
+  }
+  .music[hidden] { display: none; }
+  .music:active { transform: scale(.94); }
+  .music:focus-visible { outline: 2px solid #8d1b2f; outline-offset: 3px; }
+  .music__bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+  .music__bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: 50% 100%; animation: eq 1s ease-in-out infinite; }
+  .music__bars i:nth-child(2) { animation-delay: -.3s; animation-duration: .8s; }
+  .music__bars i:nth-child(3) { animation-delay: -.6s; animation-duration: 1.15s; }
+  .music__bars i:nth-child(4) { animation-delay: -.15s; animation-duration: .9s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  .music__off { display: none; width: 20px; height: 20px; }
+  .music.is-off .music__bars { display: none; }
+  .music.is-off .music__off { display: block; }
+  @media (prefers-reduced-motion: reduce) { .music__bars i { animation: none; transform: scaleY(.7); } }
+
   /* ---------- Making the surprises easy to find ---------- */
   .event.is-tappable { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .event.is-tappable .event__card { transition: transform .15s ease, box-shadow .2s ease; }
@@ -1312,6 +1347,11 @@
     </defs>
   </svg>
   <div class="app">
+    <audio id="song" src="assets/song.mp3" preload="auto" loop playsinline></audio>
+    <button class="music" id="music" type="button" aria-label="Pause music" aria-pressed="true" hidden>
+      <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <svg class="music__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15" r="2.5" fill="currentColor"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <main id="invitation">
       <section class="section hero" id="hero">
         <div class="arches" id="arches" aria-hidden="true"></div>
@@ -1535,7 +1575,8 @@
       opened = true;
 
       try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}   // Android only; iPhone ignores it
-      // Music will start here once it is chosen (a tap is what lets phones play audio).
+      // The tap on the seal is what lets phones start the song.
+      if (window.startMusic) window.startMusic();
 
       seal.classList.add('is-breaking');
       gate.classList.add('is-lifting');
@@ -2204,6 +2245,48 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(tag).then(function () { done('Copied!'); }, fallback);
       } else fallback();
+    });
+  })();
+</script>
+<script>
+  /* ---------- Background music ----------
+     The song is assets/song.mp3. It starts when the seal is tapped, fades in,
+     loops, and the round button at the bottom right turns it off and on. */
+  (function () {
+    var song = document.getElementById('song'), btn = document.getElementById('music');
+    if (!song || !btn) return;
+    var VOLUME = 0.7, wanted = false, fadeTimer;
+    function fadeTo(target, ms) {
+      clearInterval(fadeTimer);
+      var start = song.volume, t0 = Date.now();
+      fadeTimer = setInterval(function () {
+        var k = Math.min(1, (Date.now() - t0) / ms);
+        try { song.volume = start + (target - start) * k; } catch (e) {}
+        if (k === 1) clearInterval(fadeTimer);
+      }, 50);
+    }
+    function show(on) {
+      btn.hidden = false;
+      btn.classList.toggle('is-off', !on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+    }
+    function play(fadeMs) {
+      try { song.volume = 0; } catch (e) {}
+      var p = song.play();
+      if (p && p.then) p.then(function () { show(true); fadeTo(VOLUME, fadeMs); }, function () { if (song.error) btn.hidden = true; else show(false); });
+      else { show(true); fadeTo(VOLUME, fadeMs); }
+    }
+    window.startMusic = function () { wanted = true; play(2500); };
+    song.addEventListener('error', function () { btn.hidden = true; });   // no song file yet: no button
+    btn.addEventListener('click', function () {
+      if (song.paused) { wanted = true; play(800); }
+      else { wanted = false; song.pause(); show(false); }
+    });
+    // pause when the guest switches away, carry on when they come back
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!song.paused) song.pause(); }
+      else if (wanted) play(1200);
     });
   })();
 </script>
