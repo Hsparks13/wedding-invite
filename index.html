@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500;1,600&display=block">
-<meta name="claude:search" content="A phone-first wedding invitation that opens as a closed ivory card embossed with white scrolls and raised flowers with gold centres around a gold-rimmed oval, split down the middle and held shut by a round golden-beige wax seal embossed with a script hashtag. The seal glows with a heartbeat pulse; tapping it breaks the seal and swings the two halves open toward the viewer like a gate-fold card, revealing floral arches of roses and jasmine strings that drop in from the top, the line We're getting Married, a small heart divider and the couple's names in script, and a picture of a brass havan kund with fire, a kalash, varmalas and red silk along the bottom. Scrolling down leads to a greeting page inviting guests to the wedding, with a countdown in days, hours, minutes and seconds, then an events page laying out the two days of ceremonies as a gold timeline with small icons; every event icon plays its own effect when tapped: diyas lighting up, marigolds showering, glittering disco balls, a dhol-beat bounce with confetti, falling rice and rose petals, and the bride's red dupatta and the groom's gold one tied in a gathbandhan knot for the Phere. A Tap chip on each event points guests to the surprises. The Haldi card shows its sky blue dress code with a colour swatch. A venue page gives the address with a live Google map (a map picture where embeds are blocked) and a button to open it in Google Maps. The last page has an RSVP form (name, phone, attending, message) that sends the reply on WhatsApp, and contact cards with call and WhatsApp buttons. Similar to digital e-invites and envelope-opening animations.">
+<meta name="claude:search" content="A phone-first wedding invitation that opens as a closed ivory card embossed with white scrolls and raised flowers with gold centres around a gold-rimmed oval, split down the middle and held shut by a round golden-beige wax seal embossed with a script hashtag. The seal glows with a heartbeat pulse; tapping it breaks the seal and swings the two halves open toward the viewer like a gate-fold card, revealing floral arches of roses and jasmine strings that drop in from the top, the line We're getting Married, a small heart divider and the couple's names in script, and a picture of a brass havan kund with fire, a kalash, varmalas and red silk along the bottom. Scrolling down leads to a greeting page inviting guests to the wedding, with a countdown in days, hours, minutes and seconds, then an events page laying out the two days of ceremonies as a gold timeline with small icons; every event icon plays its own effect when tapped: diyas lighting up, marigolds showering, glittering disco balls, a dhol-beat bounce with confetti, falling rice and rose petals, and the bride's red dupatta and the groom's gold one tied in a gathbandhan knot for the Phere. A Tap chip on each event points guests to the surprises. The Haldi card shows its sky blue dress code with a colour swatch. A venue page gives the address with a live Google map (a map picture where embeds are blocked) and a button to open it in Google Maps. The last page lists people to contact for help, each with call and WhatsApp buttons. Similar to digital e-invites and envelope-opening animations.">
 <style>
   :root {
     --seal: #c9a467;
@@ -1034,19 +1034,20 @@
   @media (prefers-reduced-motion: reduce) { .venue__ring { animation: none; opacity: 0; } }
 
 
-  /* ---------- Page five: RSVP and contacts ---------- */
-  .rsvp {
+  /* ---------- Page five: contacts ---------- */
+  .help {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     padding: 64px 20px 84px;
     background:
-      radial-gradient(80% 40% at 50% 20%, #fbf6ee 0%, rgba(251, 246, 238, 0) 100%),
+      radial-gradient(80% 40% at 50% 30%, #fbf6ee 0%, rgba(251, 246, 238, 0) 100%),
       var(--page);
     color: #5b3a22;
   }
-  .rsvp::before {
+  .help::before {
     content: "";
     position: absolute;
     left: 0; right: 0; top: 0;
@@ -1054,82 +1055,9 @@
     border-top: 1.5px solid #c49a4c;
     border-bottom: 1px solid rgba(196, 154, 76, .55);
   }
-  .rsvp__form, .rsvp__thanks {
-    width: min(100%, 400px);
-    padding: 22px 20px 20px;
-    border: 1px solid rgba(196, 154, 76, .6);
-    border-radius: 18px;
-    background: linear-gradient(to bottom, rgba(255, 252, 245, .95), rgba(250, 242, 228, .95));
-    box-shadow: 0 0 0 5px #fffaf1, 0 0 0 6px rgba(196, 154, 76, .4), 0 10px 26px rgba(120, 80, 30, .1);
-  }
-  .field { display: block; margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
-  .field__label {
-    display: block;
-    margin-bottom: 6px;
-    padding: 0;
-    font: 600 15px/1.2 "Cormorant Garamond", Georgia, serif;
-    letter-spacing: .02em;
-    color: #8a6424;
-  }
-  .field input[type=text], .field input[type=tel], .field textarea {
-    display: block;
-    width: 100%;
-    padding: 11px 13px;
-    border: 1px solid rgba(196, 154, 76, .65);
-    border-radius: 10px;
-    background: #fffdf8;
-    font: 16px/1.4 Georgia, "Cormorant Garamond", serif;
-    color: #4a2e1a;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .field textarea { resize: vertical; min-height: 84px; }
-  .field input::placeholder, .field textarea::placeholder { color: #b8a284; font-style: italic; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: #8d1b2f; box-shadow: 0 0 0 3px rgba(141, 27, 47, .14); }
-  .field.is-bad input, .field.is-bad .choice span { border-color: #b3142f; }
-  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .choice label { position: relative; display: block; cursor: pointer; }
-  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .choice span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 8px 6px;
-    border: 1px solid rgba(196, 154, 76, .65);
-    border-radius: 999px;
-    background: #fffdf8;
-    font: italic 600 16px/1.1 "Cormorant Garamond", Georgia, serif;
-    color: #7a5a2c;
-    text-align: center;
-    transition: background .2s ease, color .2s ease, border-color .2s ease;
-  }
-  .choice input:checked + span { background: #8d1b2f; border-color: #8d1b2f; color: #fff7e6; }
-  .choice input:focus-visible + span { outline: 2px solid #8d1b2f; outline-offset: 3px; }
-  .rsvp__error { min-height: 1.2em; margin: -6px 0 8px; font: italic 500 15px/1.3 "Cormorant Garamond", Georgia, serif; color: #b3142f; text-align: center; }
-  .rsvp__send { width: 100%; justify-content: center; margin-top: 0; border: 0; cursor: pointer; }
-  .rsvp__note { margin-top: 10px; font: italic 500 14px/1.3 "Cormorant Garamond", Georgia, serif; color: #a0815a; text-align: center; }
-  .rsvp__thanks { text-align: center; }
-  .rsvp__thanks-title { font: 400 44px/1.1 "Great Vibes", "Snell Roundhand", cursive; color: #8d1b2f; }
-  .rsvp__thanks-text { margin: 8px 0 4px; font: italic 500 17px/1.45 "Cormorant Garamond", Georgia, serif; color: #6b4a26; }
-  .rsvp__thanks .venue__btn { margin-top: 18px; }
-  .rsvp__edit {
-    display: block;
-    margin: 14px auto 0;
-    padding: 8px 12px;
-    border: 0;
-    background: none;
-    font: italic 600 15px/1 "Cormorant Garamond", Georgia, serif;
-    color: #8a6424;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
-
-  .rsvp .events__head { width: 100%; margin-bottom: 26px; }
-  .rsvp .names__divider { justify-content: center; margin: 14px 0 0; }
-  .contacts { width: min(100%, 400px); margin-top: 40px; text-align: center; }
-  .contacts__title { font: 400 min(8vw, 34px)/1.15 "Great Vibes", "Snell Roundhand", cursive; color: #8d1b2f; margin-bottom: 14px; }
+  .help .events__head { width: 100%; margin-bottom: 28px; }
+  .help .names__divider { justify-content: center; margin: 16px 0 0; }
+  .help .contacts__list { width: min(100%, 400px); }
   .contacts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .contact {
     display: flex;
@@ -1479,49 +1407,12 @@
         <a class="venue__btn reveal" href="https://maps.app.goo.gl/GcA3Q4L2ZNRCgGhh7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#fff7e6"/></svg>Open in Google Maps</a>
       </section>
 
-      <section class="section rsvp" id="rsvp">
+      <section class="section help" id="contact">
         <header class="events__head">
-          <h2 class="events__title reveal">Kindly RSVP</h2>
-          <p class="events__sub reveal">We would love to know if you can join us</p>
+          <h2 class="events__title reveal">For any help,<br>please reach</h2>
           <div class="names__divider reveal" aria-hidden="true"><i></i><svg viewBox="0 0 26 24"><path d="M13 23C5 17 0 12.5 0 7 0 3 3 0 7 0c2.6 0 4.8 1.4 6 3.6C14.2 1.4 16.4 0 19 0c4 0 7 3 7 7 0 5.5-5 10-13 16Z" fill="#b3142f"/></svg><i></i></div>
         </header>
-
-        <form class="rsvp__form reveal" id="rsvp-form" novalidate>
-          <label class="field">
-            <span class="field__label">Name</span>
-            <input id="rsvp-name" name="name" type="text" autocomplete="name" required placeholder="Your full name">
-          </label>
-          <label class="field">
-            <span class="field__label">Phone</span>
-            <input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+91 98765 43210">
-          </label>
-          <fieldset class="field">
-            <legend class="field__label">Will you be attending?</legend>
-            <div class="choice">
-              <label><input type="radio" name="attending" value="yes" required><span>Joyfully, yes</span></label>
-              <label><input type="radio" name="attending" value="no"><span>Sadly, no</span></label>
-            </div>
-          </fieldset>
-          <label class="field">
-            <span class="field__label">Your message</span>
-            <textarea id="rsvp-msg" name="message" rows="3" placeholder="Blessings, wishes, or anything you'd like us to know"></textarea>
-          </label>
-          <p class="rsvp__error" id="rsvp-error" role="alert"></p>
-          <button class="venue__btn rsvp__send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/><path d="M8.6 7.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3 0 .5.6 1 1.4 1.9 2.4 2.5.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .2 0 .9-.3 1.4-.3.5-1.4 1-2 1-.5 0-1 .2-3.4-.8-2.3-1-3.8-3.4-3.9-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.8-2.1Z" fill="#fff"/></svg>Send RSVP on WhatsApp</button>
-          <p class="rsvp__note">Opens WhatsApp with your reply ready. Just press send.</p>
-        </form>
-
-        <div class="rsvp__thanks" id="rsvp-thanks" hidden>
-          <p class="rsvp__thanks-title">Thank you!</p>
-          <p class="rsvp__thanks-text" id="rsvp-thanks-text"></p>
-          <a class="venue__btn" id="rsvp-open" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/><path d="M8.6 7.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3 0 .5.6 1 1.4 1.9 2.4 2.5.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .2 0 .9-.3 1.4-.3.5-1.4 1-2 1-.5 0-1 .2-3.4-.8-2.3-1-3.8-3.4-3.9-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.8-2.1Z" fill="#fff"/></svg>Open WhatsApp again</a>
-          <button class="rsvp__edit" type="button" id="rsvp-edit">Change my reply</button>
-        </div>
-
-        <div class="contacts reveal">
-          <h3 class="contacts__title">For any help, please reach</h3>
-          <ul class="contacts__list" id="contacts"></ul>
-        </div>
+        <ul class="contacts__list reveal" id="contacts"></ul>
       </section>
     </main>
   </div>
@@ -2195,7 +2086,7 @@
 </script>
 <script src="config.js"></script>
 <script>
-  /* ---------- RSVP and contacts ---------- */
+  /* ---------- Contacts, built from config.js ---------- */
   (function () {
     var cfg = window.INVITE_CONFIG || {};
     function digits(num) {
@@ -2203,12 +2094,9 @@
       if (d.length === 10) d = '91' + d;          // an Indian number written without the country code
       return d;
     }
-    function waLink(num, text) { return 'https://wa.me/' + digits(num) + (text ? '?text=' + encodeURIComponent(text) : ''); }
-
-    // contacts, built from config.js
     var list = document.getElementById('contacts');
     var phoneSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z" fill="currentColor"/></svg>';
-    var waSvg = document.querySelector('.rsvp__send svg').outerHTML;
+    var waSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/><path d="M8.6 7.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3 0 .5.6 1 1.4 1.9 2.4 2.5.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .2 0 .9-.3 1.4-.3.5-1.4 1-2 1-.5 0-1 .2-3.4-.8-2.3-1-3.8-3.4-3.9-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.8-2.1Z" fill="#fff"/></svg>';
     (cfg.contacts || []).forEach(function (c) {
       var li = document.createElement('li');
       li.className = 'contact';
@@ -2222,7 +2110,7 @@
         call.className = 'contact__btn'; call.href = 'tel:+' + digits(c.phone);
         call.setAttribute('aria-label', 'Call ' + (c.name || '')); call.innerHTML = phoneSvg;
         var wa = document.createElement('a');
-        wa.className = 'contact__btn contact__btn--wa'; wa.href = waLink(c.phone); wa.target = '_blank'; wa.rel = 'noopener';
+        wa.className = 'contact__btn contact__btn--wa'; wa.href = 'https://wa.me/' + digits(c.phone); wa.target = '_blank'; wa.rel = 'noopener';
         wa.setAttribute('aria-label', 'WhatsApp ' + (c.name || '')); wa.innerHTML = waSvg;
         li.appendChild(call); li.appendChild(wa);
       } else {
@@ -2231,39 +2119,6 @@
       }
       list.appendChild(li);
     });
-
-    // RSVP: check the form, then hand the reply to WhatsApp as a ready-to-send message
-    var form = document.getElementById('rsvp-form'), err = document.getElementById('rsvp-error');
-    var thanks = document.getElementById('rsvp-thanks'), again = document.getElementById('rsvp-open');
-    function bad(el, msg) { el.closest('.field').classList.add('is-bad'); err.textContent = msg; return false; }
-    form.addEventListener('input', function (e) {
-      var f = e.target.closest('.field'); if (f) f.classList.remove('is-bad');
-      err.textContent = '';
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nameEl = document.getElementById('rsvp-name'), phoneEl = document.getElementById('rsvp-phone');
-      var name = nameEl.value.trim(), phone = phoneEl.value.trim(), msg = document.getElementById('rsvp-msg').value.trim();
-      var att = form.querySelector('input[name=attending]:checked');
-      if (!name) return bad(nameEl, 'Please tell us your name.');
-      if (digits(phone).length < 10) return bad(phoneEl, 'Please add a phone number we can reach you on.');
-      if (!att) return bad(form.querySelector('.choice input'), 'Please let us know if you can come.');
-      if (digits(cfg.rsvpWhatsApp).length < 10) { err.textContent = 'RSVPs open soon. Please check back in a little while.'; return; }
-      var yes = att.value === 'yes';
-      var text = 'RSVP for Akanksha & Harshit\'s wedding\n\n' +
-                 'Name: ' + name + '\nPhone: ' + phone + '\nAttending: ' + (yes ? 'Yes, joyfully' : 'Sadly, no') +
-                 (msg ? '\nMessage: ' + msg : '');
-      var url = waLink(cfg.rsvpWhatsApp, text);
-      again.href = url;
-      document.getElementById('rsvp-thanks-text').textContent = yes
-        ? 'We can’t wait to celebrate with you, ' + name + '. WhatsApp has your reply ready; just press send.'
-        : 'We will miss you, ' + name + '. Thank you for your blessings. WhatsApp has your reply ready; just press send.';
-      // open WhatsApp from this tap; if the browser blocks it, the button on the thank-you card still works
-      var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
-      document.body.appendChild(a); a.click(); a.remove();
-      form.hidden = true; thanks.hidden = false;
-    });
-    document.getElementById('rsvp-edit').addEventListener('click', function () { thanks.hidden = true; form.hidden = false; });
   })();
 </script>
 <script>

@@ -5,14 +5,11 @@
     Spaces and dashes are fine.
   - Leave a number empty ("") and the page shows "Number coming soon"
     instead of the call and WhatsApp buttons.
-  - rsvpWhatsApp is the number that receives guests' RSVPs on WhatsApp.
 */
 window.INVITE_CONFIG = {
-  rsvpWhatsApp: "",
-
   contacts: [
-    { name: "Mr Abhilash Jain",   phone: "" },
+    { name: "Mr Abhilash Jain",    phone: "" },
     { name: "Mr Himanshu Singhai", phone: "" },
-    { name: "Options Lawns Desk", phone: "" }
+    { name: "Options Lawns Desk",  phone: "" }
   ]
 };
