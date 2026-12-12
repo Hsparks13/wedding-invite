@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="22" height="22" viewBox="0 0 22 22">
+  <defs>
+    <!-- Overlapping circles: a fine four-petal lattice -->
+    <g id="l" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="0" cy="0" r="11"/>
+      <circle cx="22" cy="0" r="11"/>
+      <circle cx="0" cy="22" r="11"/>
+      <circle cx="22" cy="22" r="11"/>
+      <circle cx="11" cy="11" r="11"/>
+    </g>
+  </defs>
+  <use xlink:href="#l" href="#l" color="#c9b38c" opacity=".55" transform="translate(.5 .7)"/>
+  <use xlink:href="#l" href="#l" color="#fffdf8"/>
+</svg>
